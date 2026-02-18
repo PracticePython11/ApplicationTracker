@@ -1,0 +1,72 @@
+<h2 mat-dialog-title>{{ dialogTitle }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="applicationForm">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>User</mat-label>
+      <mat-select formControlName="user_id" required>
+        <mat-option *ngFor="let user of users" [value]="user.id">
+          {{ user.name }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="applicationForm.get('user_id')?.hasError('required')">
+        User is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Job / Position</mat-label>
+      <mat-select formControlName="job_id" required>
+        <mat-option *ngFor="let job of jobDetails" [value]="job.id">
+          {{ job.company?.company_name }} - {{ job.position }}
+          <span *ngIf="job.requisition_id"> ({{ job.requisition_id }})</span>
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="applicationForm.get('job_id')?.hasError('required')">
+        Job is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Apply Date</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="apply_date" required>
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+      <mat-error *ngIf="applicationForm.get('apply_date')?.hasError('required')">
+        Apply date is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Salary Requested</mat-label>
+      <input matInput type="number" formControlName="salary_requested" placeholder="Enter requested salary">
+      <mat-error *ngIf="applicationForm.get('salary_requested')?.hasError('min')">
+        Salary must be positive
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Referral</mat-label>
+      <input matInput formControlName="referral" placeholder="Enter referral name">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Status</mat-label>
+      <mat-select formControlName="status" required>
+        <mat-option *ngFor="let status of statusOptions" [value]="status">
+          {{ status }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="applicationForm.get('status')?.hasError('required')">
+        Status is required
+      </mat-error>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="handleCancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="handleSubmit()" [disabled]="!isFormValid">
+    {{ submitButtonText }}
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,48 @@
+<div class="container">
+  <div class="header">
+    <h1>Job Postings</h1>
+    <button mat-raised-button color="primary" (click)="openAddDialog()">
+      <mat-icon>add</mat-icon>
+      Add Job Posting
+    </button>
+  </div>
+
+  <div class="table-container">
+    <table mat-table [dataSource]="jobDetails" class="mat-elevation-z8">
+      <ng-container matColumnDef="company">
+        <th mat-header-cell *matHeaderCellDef>Company</th>
+        <td mat-cell *matCellDef="let job">{{ job.company?.company_name || 'N/A' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="requisition_id">
+        <th mat-header-cell *matHeaderCellDef>Requisition ID</th>
+        <td mat-cell *matCellDef="let job">{{ job.requisition_id || 'N/A' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="position">
+        <th mat-header-cell *matHeaderCellDef>Position</th>
+        <td mat-cell *matCellDef="let job">{{ job.position }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="salary_range">
+        <th mat-header-cell *matHeaderCellDef>Salary Range</th>
+        <td mat-cell *matCellDef="let job">{{ job.salary_range || 'N/A' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let job">
+          <button mat-icon-button color="primary" (click)="openEditDialog(job)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="deleteJobDetails(job.id!)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </div>
+</div>

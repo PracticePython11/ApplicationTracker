@@ -1,0 +1,67 @@
+# Environment variables
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# --- Agentic AI & Kiro IDE ---
+# Exclude Kiro's local state and agent-specific logs
+.kiro/
+.kiroignore
+.agentguard/
+kiro-debug.log
+# Optional: Keep your specs but ignore the agent's scratchpad
+agent_notes/
+
+# Never commit your local DB data!
+data/
+pgdata/
+postgres_data/
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Database
+*.db
+*.sqlite3
+
+# Docker
+docker-compose.override.yml

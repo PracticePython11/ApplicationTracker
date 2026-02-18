@@ -1,0 +1,23 @@
+<h2 mat-dialog-title>{{ dialogTitle }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="companyForm">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Company Name</mat-label>
+      <input matInput formControlName="company_name" placeholder="Enter company name" required>
+      <mat-error *ngIf="companyForm.get('company_name')?.hasError('required')">
+        Company name is required
+      </mat-error>
+      <mat-error *ngIf="companyForm.get('company_name')?.hasError('minlength')">
+        Company name must be at least 2 characters
+      </mat-error>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="handleCancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="handleSubmit()" [disabled]="!isFormValid">
+    {{ submitButtonText }}
+  </button>
+</mat-dialog-actions>

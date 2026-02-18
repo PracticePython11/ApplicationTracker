@@ -1,0 +1,50 @@
+<h2 mat-dialog-title>{{ dialogTitle }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="jobDetailsForm">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Company</mat-label>
+      <mat-select formControlName="company_id" required>
+        <mat-option *ngFor="let company of companies" [value]="company.id">
+          {{ company.company_name }}
+        </mat-option>
+      </mat-select>
+      <mat-error *ngIf="jobDetailsForm.get('company_id')?.hasError('required')">
+        Company is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Requisition ID (Optional)</mat-label>
+      <input matInput formControlName="requisition_id" placeholder="Enter requisition ID">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Position</mat-label>
+      <input matInput formControlName="position" placeholder="Enter position" required>
+      <mat-error *ngIf="jobDetailsForm.get('position')?.hasError('required')">
+        Position is required
+      </mat-error>
+      <mat-error *ngIf="jobDetailsForm.get('position')?.hasError('minlength')">
+        Position must be at least 2 characters
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description" placeholder="Enter job description" rows="4"></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Salary Range</mat-label>
+      <input matInput formControlName="salary_range" placeholder="e.g., $100k-$150k">
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="handleCancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="handleSubmit()" [disabled]="!isFormValid">
+    {{ submitButtonText }}
+  </button>
+</mat-dialog-actions>

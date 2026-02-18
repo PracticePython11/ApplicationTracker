@@ -1,0 +1,70 @@
+<h1>Applications</h1>
+
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>Application Management</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <button mat-raised-button color="primary" (click)="handleAddApplication()">Add Application</button>
+    
+    <table mat-table [dataSource]="applications" class="mat-elevation-z8" *ngIf="hasApplications">
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef>ID</th>
+        <td mat-cell *matCellDef="let app">{{ app.id }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="user_name">
+        <th mat-header-cell *matHeaderCellDef>User</th>
+        <td mat-cell *matCellDef="let app">{{ app.user?.name || 'N/A' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="company">
+        <th mat-header-cell *matHeaderCellDef>Company</th>
+        <td mat-cell *matCellDef="let app">
+          {{ app.job_details?.company?.company_name || 'N/A' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="position">
+        <th mat-header-cell *matHeaderCellDef>Position</th>
+        <td mat-cell *matCellDef="let app">
+          {{ app.job_details?.position || 'N/A' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="requisition_id">
+        <th mat-header-cell *matHeaderCellDef>Req ID</th>
+        <td mat-cell *matCellDef="let app">
+          {{ app.job_details?.requisition_id || 'N/A' }}
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="apply_date">
+        <th mat-header-cell *matHeaderCellDef>Apply Date</th>
+        <td mat-cell *matCellDef="let app">{{ app.apply_date }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let app">
+          <mat-chip [color]="getStatusColor(app.status)">{{ app.status }}</mat-chip>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let app">
+          <button mat-button color="primary" (click)="handleEditApplication(app)">Edit</button>
+          <button mat-button color="warn" (click)="handleDeleteApplication(app)">Delete</button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+    <div *ngIf="!hasApplications" class="no-data">
+      {{ noApplicationsMessage }}
+    </div>
+  </mat-card-content>
+</mat-card>
