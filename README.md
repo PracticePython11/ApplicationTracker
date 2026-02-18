@@ -59,7 +59,7 @@ A full-stack application to track job applications with Python/Flask backend, An
 
 3. Start all services:
    ```bash
-   docker compose up --build -d
+   docker-compose up --build -d
    ```
 
 4. Run database migrations:
@@ -308,6 +308,12 @@ Key variables:
 - `FLASK_ENV` - Environment (development/production)
 - `SECRET_KEY` - Flask secret key
 - `CORS_ORIGINS` - Allowed CORS origins
+
+**Security Note:**
+- Never commit `.env` file to git (already in `.gitignore`)
+- Use strong passwords in production
+- Change `SECRET_KEY` to a random string in production
+- The `.env.example` file contains placeholder values only
 
 ## License
 

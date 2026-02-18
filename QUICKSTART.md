@@ -7,6 +7,26 @@ Get the Job Application Tracker running in minutes.
 - Docker and Docker Compose
 - Git
 
+## Security Setup
+
+Before starting, create your `.env` file with secure credentials:
+
+```bash
+# Copy the example file
+cp .env.example .env
+
+# Edit .env and change these values:
+# - POSTGRES_PASSWORD: Use a strong password
+# - SECRET_KEY: Generate a random secret key
+```
+
+Generate a secure secret key:
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+**Important:** Never commit the `.env` file to git!
+
 ## Setup Steps
 
 ### 1. Start the Application
